@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Register Participant{% endblock %}
+{% block hero_title %}Turn event interest into registrations with a cleaner sign-up flow{% endblock %}
+{% block hero_text %}This refreshed form makes it easier to match participants with the right event while keeping payment status visible and simple.{% endblock %}
+{% block hero_badge %}Join{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="section-head">
+        <div>
+            <h2>Register Participant</h2>
+            <p>Add a participant and connect them to an event in one streamlined form.</p>
+        </div>
+        <a class="btn btn-secondary" href="{{ url_for('index') }}">Back to Events</a>
+    </div>
+
+    <form method="POST" class="form-grid">
+        <div class="field full">
+            <label for="participant_name">Participant Name</label>
+            <input type="text" id="participant_name" name="participant_name" placeholder="Example: Rahul Sharma" required>
+        </div>
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+        </div>
+
+        <div class="field">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" placeholder="9876543210" required>
+        </div>
+
+        <div class="field full">
+            <label for="event_id">Select Event</label>
+            <select id="event_id" name="event_id" required>
+                <option value="">Select Event</option>
+                {% for event in events %}
+                <option value="{{ event.event_id }}">
+                    {{ event.event_name }} - {{ event.event_date }} - {{ event.venue_name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="payment_status">Payment Status</label>
+            <select id="payment_status" name="payment_status" required>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+            </select>
+        </div>
+
+        <div class="field full button-row">
+            <button class="btn btn-primary" type="submit">Register Participant</button>
+            <a class="btn btn-secondary" href="{{ url_for('registrations') }}">View Registrations</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

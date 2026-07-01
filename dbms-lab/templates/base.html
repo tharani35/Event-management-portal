@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Event Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <section class="hero">
+            <div class="hero-top">
+                <div>
+                    <span class="brand-tag">Event Management System</span>
+                    <h1>{% block hero_title %}Plan, manage, and celebrate every event{% endblock %}</h1>
+                    <p>{% block hero_text %}A simple system for organizing events, registrations, and venue planning with a brighter, more modern interface.{% endblock %}</p>
+                </div>
+                <div class="hero-badge">
+                    <span>Live Dashboard</span>
+                    <strong>{% block hero_badge %}EMS{% endblock %}</strong>
+                </div>
+            </div>
+            <div class="nav-grid">
+                <a class="nav-card" href="{{ url_for('index') }}">
+                    <strong>View Events</strong>
+                    <span>Browse the event lineup</span>
+                </a>
+                <a class="nav-card" href="{{ url_for('add_event') }}">
+                    <strong>Add Event</strong>
+                    <span>Create a new experience</span>
+                </a>
+                <a class="nav-card" href="{{ url_for('register') }}">
+                    <strong>Register</strong>
+                    <span>Add participants quickly</span>
+                </a>
+                <a class="nav-card" href="{{ url_for('registrations') }}">
+                    <strong>Registrations</strong>
+                    <span>Track who signed up</span>
+                </a>
+            </div>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="messages">
+                    {% for category, message in messages %}
+                        <div class="message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <main class="content-grid">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}All Events{% endblock %}
+{% block hero_title %}Bring every event to life with a vibrant planning dashboard{% endblock %}
+{% block hero_text %}See upcoming programs, organizers, and venues at a glance. The layout now highlights the activity in your system instead of just listing raw data.{% endblock %}
+{% block hero_badge %}{{ events|length }}{% endblock %}
+
+{% block content %}
+<section class="stats">
+    <article class="stat-card">
+        <span>Total Events</span>
+        <strong>{{ events|length }}</strong>
+    </article>
+    <article class="stat-card">
+        <span>Manage</span>
+        <strong>Organizers</strong>
+    </article>
+    <article class="stat-card">
+        <span>Track</span>
+        <strong>Venues</strong>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="section-head">
+        <div>
+            <h2>All Events</h2>
+            <p>Your event list is displayed in a cleaner, more colorful dashboard view.</p>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('add_event') }}">Add New Event</a>
+    </div>
+
+    {% if events %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Event Name</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Organizer</th>
+                    <th>Venue</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>#{{ event.event_id }}</td>
+                    <td><strong>{{ event.event_name }}</strong></td>
+                    <td><span class="pill type">{{ event.event_type }}</span></td>
+                    <td>{{ event.event_date }}</td>
+                    <td>{{ event.organizer_name }}</td>
+                    <td>{{ event.venue_name }}</td>
+                    <td>{{ event.location }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>No events found</h3>
+        <p>Start by adding your first event to make the dashboard come alive.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Registrations{% endblock %}
+{% block hero_title %}Keep registration activity visible with a richer tracking screen{% endblock %}
+{% block hero_text %}Review participants, payment status, and registration dates in a dashboard that is easier to scan and more pleasant to use every day.{% endblock %}
+{% block hero_badge %}{{ registrations|length }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="section-head">
+        <div>
+            <h2>Registration Details</h2>
+            <p>See every participant registration in one colorful, searchable-style view.</p>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('register') }}">Register Someone</a>
+    </div>
+
+    {% if registrations %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Registration ID</th>
+                    <th>Event Name</th>
+                    <th>Participant Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Registration Date</th>
+                    <th>Payment Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registration in registrations %}
+                <tr>
+                    <td>#{{ registration.register_id }}</td>
+                    <td><strong>{{ registration.event_name }}</strong></td>
+                    <td>{{ registration.participant_name }}</td>
+                    <td>{{ registration.email }}</td>
+                    <td>{{ registration.phone }}</td>
+                    <td>{{ registration.registration_date }}</td>
+                    <td>
+                        <span class="pill {% if registration.payment_status == 'Paid' %}paid{% else %}pending{% endif %}">
+                            {{ registration.payment_status }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>No registrations found</h3>
+        <p>Once participants start signing up, their entries will appear here.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
