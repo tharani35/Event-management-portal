@@ -1,4 +1,5 @@
 INTERN ID:CITS1784
+
 #Event Management System
 
 A web-based **Event Management System** developed using **Flask** and **PostgreSQL** for managing events, organizers, venues, participants, and registrations. This project demonstrates CRUD operations, database design, SQL queries, and integration between a Python backend and PostgreSQL database.
